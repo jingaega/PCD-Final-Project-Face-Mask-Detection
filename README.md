@@ -1,7 +1,14 @@
 # Face Mask Detection
 
-Binary face mask classification using **MobileNetV2 + OpenCV SSD**.  
-Built for **Digital Image Processing**, Telkom University.
+Digital Image Processing coursework at Telkom University. OpenCV's SSD detector locates faces in an image or webcam frame, and a fine-tuned MobileNetV2 classifies each detected face as masked or unmasked.
+
+## Try the demo
+
+After installing the dependencies below, run `streamlit run app/app.py` for image uploads or `python -m src.predict` for webcam inference. The demo uses the checkpoint at `models/saved/mobilenetv2_mask.keras` and the OpenCV detector files under `models/face_detector/`. You only need the dataset to train or evaluate.
+
+## Reproduce the evaluation
+
+The dataset's `Train` split is used for fitting and `Validation` for monitoring training. Use the separate `Test` split with `python -m src.evaluate` to generate a classification report and confusion matrix. This evaluates image classification on the provided test split. Webcam and upload demos also depend on the face detector.
 
 ---
 
